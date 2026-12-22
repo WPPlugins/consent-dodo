@@ -1,0 +1,139 @@
+/* ConsentDodo 1.0.0 by Vitae. The look is set by CSS variables on .cdodo-root (Vitae colours; ConsentDodo Pro: your own).
+   Rules are written to survive theme and host stylesheets (Hello Elementor, GoDaddy) that style buttons, dialogs and regions. */
+.cdodo-root { --cdodo-from: #C70F8A; --cdodo-to: #C84A12; --cdodo-ink: #fff; --cdodo-bg: #0E0A2B; --cdodo-text: #CFCBE6; --cdodo-btn: #fff; --cdodo-radius: 18px; --cdodo-font: inherit; --cdodo-line: color-mix(in srgb, var(--cdodo-ink) 10%, transparent);
+	font-family: var(--cdodo-font) !important; font-size: 15px; line-height: 1.55; color: var(--cdodo-text); -webkit-font-smoothing: antialiased; text-align: left; }
+.cdodo-root *, .cdodo-root *::before, .cdodo-root *::after { box-sizing: border-box; }
+.cdodo-root, .cdodo-root * { cursor: auto !important; }
+.cdodo-root button, .cdodo-root a, .cdodo-root label, .cdodo-root input { cursor: pointer !important; }
+.cdodo-root input:disabled { cursor: not-allowed !important; }
+.cdodo-root p { margin: 0; }
+.cdodo-root [hidden] { display: none !important; }
+
+/* Placement: 9 positions. The wrapper covers the screen; with no backdrop it lets clicks through. */
+div.cdodo-wrap { position: fixed !important; inset: 0 !important; z-index: 2147483000 !important; display: flex !important; padding: 24px; margin: 0 !important; pointer-events: none; opacity: 0; transition: opacity .35s ease, background-color .35s ease; }
+div.cdodo-wrap.is-in { opacity: 1; }
+div.cdodo-wrap.cdodo-bg--soft { pointer-events: auto; background: rgba(14, 10, 43, .22); }
+div.cdodo-wrap.cdodo-bg--dim { pointer-events: auto; background: rgba(14, 10, 43, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.cdodo-pos--top-left, .cdodo-pos--top-center, .cdodo-pos--top-right { align-items: flex-start; }
+.cdodo-pos--middle-left, .cdodo-pos--middle-center, .cdodo-pos--middle-right { align-items: center; }
+.cdodo-pos--bottom-left, .cdodo-pos--bottom-center, .cdodo-pos--bottom-right { align-items: flex-end; }
+.cdodo-pos--top-left, .cdodo-pos--middle-left, .cdodo-pos--bottom-left { justify-content: flex-start; }
+.cdodo-pos--top-center, .cdodo-pos--middle-center, .cdodo-pos--bottom-center { justify-content: center; }
+.cdodo-pos--top-right, .cdodo-pos--middle-right, .cdodo-pos--bottom-right { justify-content: flex-end; }
+
+/* The window: one compact card with a gradient ribbon down its left edge. No tabs. */
+.cdodo-wrap div.cdodo-dialog { position: relative !important; pointer-events: auto; width: min(470px, 100%); max-height: min(88vh, 720px); display: flex; flex-direction: column; margin: 0; padding: 0 0 0 5px;
+	background: var(--cdodo-bg); border-radius: var(--cdodo-radius); overflow: hidden; box-shadow: 0 28px 70px -22px rgba(6, 4, 20, .7), 0 0 0 1px var(--cdodo-line);
+	transform: translateY(14px); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+.cdodo-wrap div.cdodo-dialog::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(180deg, var(--cdodo-from), var(--cdodo-to)); }
+.cdodo-wrap.is-in div.cdodo-dialog { transform: none; }
+.cdodo-wrap div.cdodo-dialog[data-view="choose"] { height: min(88vh, 720px); }
+
+.cdodo-head { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 14px 20px 12px 20px; border-bottom: 1px solid var(--cdodo-line); }
+.cdodo-logo { display: block; max-height: 34px; max-width: 170px; width: auto; height: auto; }
+.cdodo-site { min-width: 0; flex: 1 1 auto; font-weight: 700; font-size: 15px; color: var(--cdodo-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* ConsentDodo mark on the right: the Shield Dodo, the name, "powered by Vitae" smaller underneath. */
+.cdodo-brand { margin-left: auto; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; }
+.cdodo-brand__icon { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; background: linear-gradient(135deg, var(--cdodo-from), var(--cdodo-to)); color: #fff; }
+.cdodo-brand__icon svg { display: block; }
+.cdodo-brand__words { display: flex; flex-direction: column; line-height: 1.1; }
+.cdodo-brand__name { font-size: 13px; font-weight: 800; letter-spacing: -.01em; color: var(--cdodo-ink); }
+.cdodo-brand__by { margin-top: 1px; font-size: 10px; font-weight: 500; color: var(--cdodo-text); }
+.cdodo-root button.cdodo-x { flex: 0 0 40px; width: 40px !important; height: 40px !important; margin-left: auto; padding: 0 !important; display: grid; place-items: center; border-radius: 50% !important; border: 1px solid var(--cdodo-line) !important; background: transparent !important; box-shadow: none !important; }
+.cdodo-head .cdodo-brand + .cdodo-x { margin-left: 4px; }
+.cdodo-x svg, .cdodo-back svg { width: 16px; height: 16px; fill: none; stroke: var(--cdodo-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cdodo-root button.cdodo-x:hover, .cdodo-root button.cdodo-back:hover { background: color-mix(in srgb, var(--cdodo-ink) 6%, transparent) !important; }
+
+.cdodo-view { display: flex; flex-direction: column; min-height: 0; }
+.cdodo-view--intro { padding: 16px 20px 18px; gap: 0; }
+.cdodo-view--choose { flex: 1 1 auto; }
+.cdodo-root .cdodo-h { margin: 0 0 8px !important; padding: 0 !important; font-family: var(--cdodo-font) !important; font-size: 20px !important; font-weight: 800 !important; line-height: 1.25 !important; letter-spacing: -.01em !important; color: var(--cdodo-ink) !important; text-transform: none !important; }
+.cdodo-h:focus, .cdodo-dialog:focus { outline: none; }
+.cdodo-p { font-size: 14px; color: var(--cdodo-text); }
+.cdodo-p + .cdodo-p { margin-top: 10px !important; }
+.cdodo-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px !important; font-size: 13px; }
+.cdodo-root .cdodo-links a { color: var(--cdodo-ink) !important; font-weight: 600; text-decoration: underline !important; text-underline-offset: 3px; text-decoration-color: var(--cdodo-from) !important; }
+
+/* Deny and Allow all: exactly the same look, side by side. */
+.cdodo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.cdodo-root button.cdodo-btn { min-height: 46px; margin: 0; padding: 11px 14px !important; border-radius: 999px !important; font-family: var(--cdodo-font) !important; font-size: 14.5px !important; font-weight: 700 !important; line-height: 1.2 !important; text-transform: none !important; letter-spacing: 0 !important; text-align: center; box-shadow: none; transition: transform .2s, box-shadow .25s, background .25s; }
+.cdodo-root button.cdodo-btn--main { background: linear-gradient(100deg, var(--cdodo-from), var(--cdodo-to)) !important; color: var(--cdodo-btn) !important; border: 0 !important; }
+.cdodo-root button.cdodo-btn--main:hover { box-shadow: 0 10px 26px -10px var(--cdodo-from); transform: translateY(-1px); filter: brightness(1.06); }
+.cdodo-root button.cdodo-btn--line { width: 100%; margin-top: 8px; background: transparent !important; color: var(--cdodo-ink) !important; border: 1.5px solid var(--cdodo-ink) !important; }
+.cdodo-root button.cdodo-btn--line:hover { background: color-mix(in srgb, var(--cdodo-ink) 5%, transparent) !important; }
+
+/* "Choose what to allow →" */
+.cdodo-root button.cdodo-more { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; margin: 10px 0 0; padding: 10px 14px !important; border: 1px dashed color-mix(in srgb, var(--cdodo-ink) 28%, transparent) !important; border-radius: 14px !important; background: transparent !important; color: var(--cdodo-ink) !important; font: inherit !important; font-size: 14px !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important; }
+.cdodo-root button.cdodo-more:hover { border-style: solid !important; background: color-mix(in srgb, var(--cdodo-from) 6%, transparent) !important; }
+.cdodo-more__arrow { color: var(--cdodo-from); font-size: 18px; transition: transform .25s; }
+.cdodo-root button.cdodo-more:hover .cdodo-more__arrow { transform: translateX(3px); }
+
+/* "Choose what to allow" view */
+.cdodo-sub { display: flex; align-items: center; gap: 10px; padding: 12px 20px 10px; }
+.cdodo-sub .cdodo-h { margin: 0 !important; font-size: 18px !important; }
+.cdodo-root button.cdodo-back { flex: 0 0 40px; width: 40px !important; height: 40px !important; padding: 0 !important; margin: 0; display: grid; place-items: center; border-radius: 50% !important; border: 1px solid var(--cdodo-line) !important; background: transparent !important; box-shadow: none !important; }
+.cdodo-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px 14px; }
+.cdodo-intro { margin-bottom: 12px !important; font-size: 13.5px; }
+.cdodo-cats { display: flex; flex-direction: column; gap: 8px; }
+.cdodo-cat { padding: 12px 14px; border: 1px solid var(--cdodo-line); border-radius: 14px; }
+.cdodo-cat.is-locked { background: color-mix(in srgb, var(--cdodo-ink) 3%, transparent); }
+.cdodo-cat__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cdodo-cat__name { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14.5px; font-weight: 700; color: var(--cdodo-ink); }
+.cdodo-cat__desc { margin-top: 4px !important; font-size: 13px; }
+.cdodo-count { padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--cdodo-ink) 7%, transparent); font-size: 11px; font-weight: 600; color: var(--cdodo-text); }
+.cdodo-always { flex: 0 0 auto; padding: 4px 11px; border-radius: 999px; background: color-mix(in srgb, var(--cdodo-ink) 8%, transparent); font-size: 12px; font-weight: 700; color: var(--cdodo-ink); }
+.cdodo-root button.cdodo-disc { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 0; padding: 4px 0 !important; min-height: 28px; border: 0 !important; background: transparent !important; color: var(--cdodo-ink) !important; font: inherit !important; font-size: 12.5px !important; font-weight: 600 !important; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--cdodo-from); text-transform: none !important; letter-spacing: 0 !important; box-shadow: none !important; }
+.cdodo-disc__chev { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .25s; }
+.cdodo-disc[aria-expanded="true"] .cdodo-disc__chev { transform: rotate(-135deg) translateY(-1px); }
+.cdodo-disc__body { margin-top: 8px; }
+.cdodo-about { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--cdodo-line); }
+.cdodo-about .cdodo-disc { font-size: 13.5px !important; }
+.cdodo-table { overflow-x: auto; border: 1px solid var(--cdodo-line); border-radius: 10px; }
+.cdodo-root .cdodo-table table { width: 100%; margin: 0; border-collapse: collapse; font-size: 12px; }
+.cdodo-root .cdodo-table th, .cdodo-root .cdodo-table td { padding: 7px 9px; text-align: left; vertical-align: top; border: 0; border-bottom: 1px solid var(--cdodo-line); background: transparent; color: var(--cdodo-text); }
+.cdodo-root .cdodo-table th { font-weight: 700; color: var(--cdodo-ink); background: color-mix(in srgb, var(--cdodo-ink) 3%, transparent); white-space: nowrap; }
+.cdodo-root .cdodo-table tr:last-child td { border-bottom: 0; }
+.cdodo-root code, .cdodo-list code { font-size: 12px; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--cdodo-ink) 6%, transparent); color: var(--cdodo-ink); word-break: break-all; }
+.cdodo-none { font-size: 12.5px; opacity: .8; }
+.cdodo-receipt { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--cdodo-from) 7%, transparent); font-size: 12.5px; }
+.cdodo-receipt p + p { margin-top: 3px !important; }
+.cdodo-receipt__h { font-weight: 700; color: var(--cdodo-ink); }
+.cdodo-foot { padding: 12px 20px 16px; border-top: 1px solid var(--cdodo-line); background: var(--cdodo-bg); }
+.cdodo-foot .cdodo-pair { margin-top: 0; }
+
+/* Switch */
+.cdodo-switch { position: relative; flex: 0 0 auto; display: inline-flex; }
+.cdodo-root .cdodo-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; z-index: 1; }
+.cdodo-switch__ui { position: relative; width: 44px; height: 26px; border-radius: 999px; background: color-mix(in srgb, var(--cdodo-ink) 22%, transparent); transition: background .25s; }
+.cdodo-switch__ui::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(14, 10, 43, .3); transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+.cdodo-switch input:checked + .cdodo-switch__ui { background: linear-gradient(100deg, var(--cdodo-from), var(--cdodo-to)); }
+.cdodo-switch input:checked + .cdodo-switch__ui::after { transform: translateX(18px); }
+.cdodo-switch input:focus-visible + .cdodo-switch__ui { outline: 2px solid var(--cdodo-from); outline-offset: 2px; }
+.cdodo-root button:focus-visible, .cdodo-root a:focus-visible { outline: 2px solid var(--cdodo-from) !important; outline-offset: 2px; }
+
+/* "Cookie settings" button: the Shield Dodo on the accent gradient. */
+.cdodo-root.cdodo-revisit { position: fixed !important; z-index: 940; bottom: clamp(24px, 4vh, 44px); left: clamp(16px, 2.4vw, 32px); width: 50px !important; height: 50px !important; min-width: 50px !important; max-width: 50px !important; margin: 0; padding: 0 !important; display: grid; place-items: center; border: 0 !important; border-radius: 16px !important;
+	background: linear-gradient(135deg, var(--cdodo-from), var(--cdodo-to)) !important; color: #fff !important; box-shadow: 0 12px 28px -10px rgba(14, 10, 43, .55); transition: transform .3s, box-shadow .3s; }
+.cdodo-root.cdodo-revisit--right { left: auto; right: clamp(16px, 2.4vw, 32px); bottom: calc(clamp(24px, 4vh, 44px) + 68px); }
+.cdodo-root.cdodo-revisit:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -10px var(--cdodo-from); }
+.cdodo-revisit svg { display: block; }
+html.cdodo-lock, html.cdodo-lock body { overflow: hidden !important; }
+
+/* Cookie Policy list ([consent_dodo_cookie_list]) */
+.cdodo-list__cat { display: flex; align-items: center; gap: 10px; margin: 28px 0 6px; }
+.cdodo-list__cat span { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--cdodo-ink) 6%, transparent); }
+.cdodo-list__wrap { overflow-x: auto; margin: 12px 0 8px; border: 1px solid color-mix(in srgb, var(--cdodo-ink) 12%, transparent); border-radius: 12px; }
+.cdodo-list__table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.cdodo-list__table th, .cdodo-list__table td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid color-mix(in srgb, var(--cdodo-ink) 10%, transparent); }
+.cdodo-list__table th { white-space: nowrap; }
+.cdodo-list__none { opacity: .75; }
+
+/* Phones: a sheet along the bottom, whatever the position. */
+@media (max-width: 600px) {
+	div.cdodo-wrap { padding: 8px; align-items: flex-end !important; justify-content: center !important; }
+	.cdodo-wrap div.cdodo-dialog { width: 100% !important; max-height: 90vh; border-radius: 18px; }
+	.cdodo-wrap div.cdodo-dialog[data-view="choose"] { height: 90vh; }
+	.cdodo-head, .cdodo-view--intro, .cdodo-sub, .cdodo-scroll, .cdodo-foot { padding-left: 16px; padding-right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .cdodo-root, .cdodo-root * { transition: none !important; } }
+@media print { .cdodo-root { display: none !important; } }
